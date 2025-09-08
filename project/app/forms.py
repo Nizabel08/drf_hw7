@@ -8,9 +8,9 @@ class UsersForm(forms.ModelForm) :
         fields = ['name', 'last_name', 'age', 'is_admin']
 
 class ContactForm(forms.Form) :
-    ...
-
-
-
+    name = forms.CharField(max_length=100)
+    last_name = forms.CharField(max_length=100)
+    email = forms.EmailField()
+    message = forms.CharField(widget=forms.Textarea)
 
 

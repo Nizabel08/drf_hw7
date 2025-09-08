@@ -25,3 +25,19 @@ def add_user(request) :
         form = UsersForm()
 
     return render(request, 'users/add_user.html', {'form' : form})
+
+def contact_view(request) :
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid() :
+            name = form.cleaned_data['name']
+            last_name = form.cleaned_data['last_name']
+            email = form.cleaned_data['email']
+            message = form.cleaned_data['message']
+            return redirect ('thank_you')
+    else :
+        form = ContactForm
+    return render(request, 'message/contact.html', {'form' : form})
+
+def thank_you_view(request):
+    return render(request, 'message/thank_you.html')
